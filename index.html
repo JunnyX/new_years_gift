@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>para mi princesa…</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pantalla de introducción con tu mapa de México -->
+  <section class="intro-screen" id="introScreen">
+    <div class="map-stage">
+      <div class="distance-block" id="distanceBlock" aria-live="polite">
+        <div class="dist-route" id="distRoute"></div>
+        <div class="dist-main" id="distMain"></div>
+        <div class="dist-sub" id="distDrive"></div>
+        <div class="dist-sub" id="distWalk"></div>
+      </div>
+
+      <div class="map-wrapper" id="mapWrapper">
+        <img
+          src="https://raw.githubusercontent.com/JunnyX/new_years_gift/main/Mapa%20Mx.png"
+          alt="Mapa de México"
+          class="mexico-map-img"
+        />
+
+        <svg class="connection-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            id="connectionLine"
+            class="connection-path"
+            d="M 56.8 67.2 Q 64.5 58.5 72.2 62.6"
+          />
+        </svg>
+
+        <div class="pin-group pin-green" id="cuernavacaPin">
+          <span class="pin-pulse"></span>
+          <span class="pin-dot"></span>
+
+          <div class="pin-info">
+            <div class="pin-card">
+              <span class="pin-location">Cuernavaca, Morelos</span>
+              <span class="pin-date live-date"></span>
+              <span class="pin-time live-time"></span>
+            </div>
+            <div class="pin-badge">
+              <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>KARLA</span>
+              <svg class="pin-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-group pin-pink" id="tulumPin">
+          <span class="pin-pulse"></span>
+          <span class="pin-dot"></span>
+
+          <div class="pin-info">
+            <div class="pin-card">
+              <span class="pin-location">Tulum, Quintana Roo</span>
+              <span class="pin-date live-date"></span>
+              <span class="pin-time live-time"></span>
+            </div>
+            <div class="pin-badge">
+              <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>FER</span>
+              <svg class="pin-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-block" id="messageBlock" aria-live="polite">
+        <div class="msg-line" id="msgLine1"></div>
+        <div class="msg-line msg-line-with-arrow">
+          <span id="msgLine2"></span>
+          <button
+            class="next-arrow-btn"
+            id="nextArrowBtn"
+            aria-label="Ir al ramo"
+          >→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escenario del ramo -->
+  <main class="stage">
+    <button
+      class="back-arrow-btn"
+      id="backArrowBtn"
+      aria-label="Regresar al inicio"
+      title="Regresar al mapa"
+    >←</button>
+
+    <div class="bouquet-wrapper" id="bouquetWrapper">
+      <img
+        src="https://raw.githubusercontent.com/JunnyX/new_years_gift/main/Layout%20Pastel%20y%20Flores.jpg"
+        alt="Ramo de 12 rosas y claveles en botella de 1800 Cristalino con carta y pastelito"
+        class="bouquet-img bouquet-dim"
+      />
+      <img
+        src="https://raw.githubusercontent.com/JunnyX/new_years_gift/main/Layout%20Pastel%20y%20Flores.jpg"
+        alt=""
+        aria-hidden="true"
+        class="bouquet-img bouquet-lit"
+        id="bouquetLit"
+      />
+      <img
+        src="https://raw.githubusercontent.com/JunnyX/new_years_gift/main/Layout%20Pastel%20y%20Flores.jpg"
+        alt="Ramo iluminado con carta y pastelito para Fer"
+        class="bouquet-img bouquet-final"
+        id="bouquetFinal"
+      />
+
+      <div class="hotspots-layer" id="hotspotsLayer"></div>
+
+      <button
+        class="letter-hotspot"
+        id="letterHotspot"
+        aria-label="Abrir carta"
+      >
+        <span class="flower-label">Carta</span>
+      </button>
+
+      <button
+        class="cupcake-hotspot"
+        id="cupcakeHotspot"
+        aria-label="Ver pastelito"
+      >
+        <span class="flower-label">Pastelito</span>
+      </button>
+
+      <div class="lock-status" id="lockStatus" aria-live="polite">
+        <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" ry="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <span class="lock-count" id="lockCount">0 / 12</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Pop-up del video o galería -->
+  <div class="modal" id="videoModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModal" aria-label="Cerrar">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Enero</h2>
+      <div class="video-box" id="videoBox"></div>
+    </div>
+  </div>
+
+  <!-- Pop-up de la carta final (papel) -->
+  <div class="modal" id="letterModal" aria-hidden="true">
+    <div class="modal-backdrop" id="letterBackdrop"></div>
+    <div class="paper-card" role="dialog" aria-modal="true">
+      <button class="paper-close" id="closeLetter" aria-label="Cerrar carta">&times;</button>
+      <span class="paper-eyebrow">Para ti, Fer</span>
+      <h2 class="paper-title">Feliz Año Nuevo</h2>
+      <div class="paper-body">
+        <p>Mi vida hermosa, espero que este año hayas podido sentir un poquito del amor que tuve para darte.</p>
+        <p>Hoy nos separan unos cuantos kilómetros pero nada puede disminuir el amor que siento por ti, estoy muy orgullosa de ti y de todo lo que hiciste este año, te merecías algo para ti.</p>
+        <p>Espero que esto te demuestre que eres capaz de todo y que de verdad tus ojos puedan verte como yo te veo. Eres maravillosa y me encanta ver todo lo que puedes hacer y d todo lo que eres capaz.</p>
+        <p>No sabes como me motivas y como te admiro. Te amo mi chiquita preciosa, quiero que pasen los años y no importa si no estoy junto a ti, lo unico que quiero es poder ver como crecer todos los días….</p>
+        <p>Eres el amor de mi vida Maria Fernanda, me has demostrado lo que amar, lo que es ser familia, me demuestras todos los días como puedo ser mejor, de verdad no cambiaria por nada lo que tu y yo tenemos.</p>
+        <p>Gracias por elegirme este años que paso y todos los demás que han pasado, seguiré eligiéndonos por lo que me reste de vida.</p>
+        <p>Feliz año nuevo mi amor.</p>
+      </div>
+      <div class="paper-footer">
+        <button
+          class="next-arrow-btn paper-next-arrow is-visible"
+          id="letterNextArrowBtn"
+          aria-label="Ir a Feliz Año Nuevo"
+        >→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana 1 del pastelito -->
+  <section class="cupcake-intro-screen" id="cupcakeIntroScreen" aria-hidden="true">
+    <button
+      class="scene-back-btn"
+      id="cupcakeIntroBackBtn"
+      aria-label="Volver al ramo"
+      title="Volver al ramo"
+    >←</button>
+    <div class="cupcake-intro-content">
+      <h2 class="cupcake-typewriter" id="cupcakeTypewriter"></h2>
+      <button
+        class="next-arrow-btn cupcake-next-arrow"
+        id="cupcakeNextArrowBtn"
+        aria-label="Ir a los pastelitos"
+      >→</button>
+    </div>
+  </section>
+
+  <!-- Ventana 2 del pastelito -->
+  <section class="cupcake-solo-screen" id="cupcakeSoloScreen" aria-hidden="true">
+    <button
+      class="scene-back-btn"
+      id="cupcakeSoloBackBtn"
+      aria-label="Volver"
+      title="Volver"
+    >←</button>
+
+    <div class="cupcake-solo-stage">
+      <div class="cupcake-solo-header">
+        <h2 class="cupcake-solo-caption" id="cupcakeSoloCaption"></h2>
+        <button
+          class="next-arrow-btn cupcake-final-arrow"
+          id="cupcakeFinalArrowBtn"
+          aria-label="Ir a Feliz Año Nuevo"
+        >→</button>
+      </div>
+      <div class="cupcake-scene-box" id="cupcakeSceneBox">
+        <div class="cupcakes-layer" id="cupcakesLayer"></div>
+        <div class="toppers-layer" id="toppersLayer"></div>
+      </div>
+      <div class="cupcake-hint" id="cupcakeHint">pasa el mouse y toca cada pastelito · 0 / 18</div>
+    </div>
+  </section>
+
+  <!-- Pantalla final: Feliz Año Nuevo + fuegos artificiales -->
+  <section class="final-screen" id="finalScreen" aria-hidden="true">
+    <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+    <button
+      class="final-back-btn"
+      id="finalBackBtn"
+      aria-label="Volver al ramo"
+      title="Volver al ramo"
+    >←</button>
+    <div class="final-content">
+      <h1 class="final-title" id="finalTitle">Feliz Año Nuevo</h1>
+      <p class="final-subtitle" id="finalSubtitle">te amo, Fer</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
